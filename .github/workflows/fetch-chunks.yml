@@ -1,0 +1,27 @@
+name: Fetch JS chunks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch chunks
+        run: |
+          mkdir -p js-chunks
+          for chunk in admin-DQMo6GIx auth-middleware-DxYLl3Mw useStore-7h3YgbZH link-BQ3AusoJ; do
+            curl -sL "https://teslapromosales.com/assets/${chunk}.js" -o "js-chunks/${chunk}.js"
+            echo "${chunk}.js: $(wc -c < js-chunks/${chunk}.js) bytes"
+          done
+      - name: Commit
+        run: |
+          git config user.email "sonny@corleone.family"
+          git config user.name "Sonny"
+          git add js-chunks/
+          git diff --cached --quiet || git commit -m "chore: fetch admin/auth JS chunks"
+          git push
