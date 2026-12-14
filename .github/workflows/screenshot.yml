@@ -1,0 +1,74 @@
+name: Screenshot site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm i playwright
+          npx playwright install chromium --with-deps
+
+      - name: Screenshot all pages
+        run: |
+          mkdir -p screenshots
+          node -e "
+          const { chromium } = require('playwright');
+          const pages = [
+            ['/', 'home'],
+            ['/vehicles', 'vehicles'],
+            ['/vehicles/model-3', 'model-3'],
+            ['/vehicles/model-yl', 'model-yl'],
+            ['/inventory', 'inventory'],
+            ['/invest', 'invest'],
+            ['/portfolio', 'portfolio'],
+            ['/reserve', 'reserve'],
+            ['/compare', 'compare'],
+            ['/configure/model-3', 'configure-model-3'],
+            ['/track/lookup', 'track-lookup'],
+            ['/about', 'about'],
+            ['/contact', 'contact'],
+            ['/support', 'support'],
+            ['/auth', 'auth'],
+            ['/admin', 'admin'],
+          ];
+          (async () => {
+            const browser = await chromium.launch();
+            for (const [path, name] of pages) {
+              const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+              await page.goto('https://teslapromosales.com' + path, { waitUntil: 'networkidle', timeout: 30000 });
+              await page.waitForTimeout(2000);
+              await page.screenshot({ path: 'screenshots/' + name + '.png', fullPage: true });
+              // Also mobile
+              const mob = await browser.newPage({ viewport: { width: 390, height: 844 } });
+              await mob.goto('https://teslapromosales.com' + path, { waitUntil: 'networkidle', timeout: 30000 });
+              await mob.waitForTimeout(2000);
+              await mob.screenshot({ path: 'screenshots/' + name + '-mobile.png', fullPage: true });
+              await page.close();
+              await mob.close();
+              console.log('✓ ' + name);
+            }
+            await browser.close();
+          })();
+          "
+
+      - name: Commit screenshots
+        run: |
+          git config user.email "sonny@corleone.family"
+          git config user.name "Sonny"
+          git add screenshots/
+          git diff --cached --quiet || git commit -m "chore: site screenshots (desktop + mobile)"
+          git push
