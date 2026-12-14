@@ -1,13 +1,10 @@
 "use client";
 import * as React from "react";
-import Link from "next/link";
-import { VEHICLES, type Vehicle } from "@/lib/data";
-import { Select } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
-import { usd } from "@/lib/utils";
+import Image from "next/image";
+import { VEHICLES, asset, type Vehicle } from "@/lib/data";
 
 const ROWS: { label: string; get: (v: Vehicle) => string }[] = [
-  { label: "Starting Price", get: (v) => usd(v.price) },
+  { label: "Starting Price", get: (v) => `$${v.price.toLocaleString()}` },
   { label: "Drive", get: (v) => v.drive },
   { label: "Range", get: (v) => `${v.range} mi` },
   { label: "Seating", get: (v) => v.seating },
@@ -21,53 +18,82 @@ const ROWS: { label: string; get: (v: Vehicle) => string }[] = [
 export function CompareView() {
   const [a, setA] = React.useState("model-3");
   const [b, setB] = React.useState("model-yl");
-  const va = VEHICLES.find((v) => v.slug === a)!;
-  const vb = VEHICLES.find((v) => v.slug === b)!;
 
-  const Picker = ({ value, set, exclude }: { value: string; set: (s: string) => void; exclude: string }) => (
-    <Select value={value} onChange={(e) => { set(e.target.value); }} className="w-full max-w-xs">
-      {VEHICLES.map((v) => (
-        <option key={v.slug} value={v.slug} disabled={v.slug === exclude}>{v.name}</option>
-      ))}
-    </Select>
+  const va = VEHICLES.find((v) => v.slug === a) ?? VEHICLES[0];
+  const vb = VEHICLES.find((v) => v.slug === b) ?? VEHICLES[1];
+
+  const Selector = ({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) => (
+    <div className="p-5 sm:p-8">
+      <select
+        aria-label={label}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="mb-4 w-full rounded-xl border border-black/10 bg-white px-4 py-2 text-sm text-[#111] outline-none focus:border-black/30"
+      >
+        {VEHICLES.map((v) => (
+          <option key={v.slug} value={v.slug}>{v.name}</option>
+        ))}
+      </select>
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl">
+        <Image src={asset(va.image)} alt={va.name} fill className="object-cover" />
+      </div>
+      <h3 className="mt-4 text-2xl font-semibold">{va.name}</h3>
+      <p className="text-sm text-muted-foreground">{va.tagline}</p>
+    </div>
   );
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-      <p className="text-sm font-medium tracking-wide text-muted-foreground uppercase">Side by Side</p>
-      <h1 className="font-display mt-2 text-4xl font-bold md:text-5xl">Compare.</h1>
-      <p className="mt-4 text-muted-foreground">Pick two models. See the differences instantly.</p>
-
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-xl border p-5">
-          <Picker value={a} set={setA} exclude={b} />
-          <p className="font-display mt-3 text-lg font-semibold">{va.name}</p>
-          <p className="text-xs text-muted-foreground">{va.categoryLabel}</p>
+    <div className="pt-32 pb-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mb-14 max-w-3xl animate-fade-up">
+          <div className="text-xs font-semibold uppercase tracking-[0.3em] text-[#666]">Side by Side</div>
+          <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">Compare.</h1>
+          <p className="mt-4 text-lg text-muted-foreground">Pick two models. See the differences instantly.</p>
         </div>
-        <div className="rounded-xl border p-5">
-          <Picker value={b} set={setB} exclude={a} />
-          <p className="font-display mt-3 text-lg font-semibold">{vb.name}</p>
-          <p className="text-xs text-muted-foreground">{vb.categoryLabel}</p>
-        </div>
-      </div>
 
-      <div className="mt-10 overflow-hidden rounded-xl border">
-        {ROWS.map((row, i) => {
-          const av = row.get(va), bv = row.get(vb);
-          const diff = av !== bv;
-          return (
-            <div key={row.label} className={`grid grid-cols-3 items-center gap-2 px-4 py-3.5 text-sm sm:px-6 ${i % 2 ? "bg-surface" : ""}`}>
-              <div className={`font-medium ${diff ? "text-foreground" : "text-muted-foreground"}`}>{row.label}</div>
-              <div className={diff ? "font-semibold" : "text-muted-foreground"}>{av}</div>
-              <div className={diff ? "font-semibold" : "text-muted-foreground"}>{bv}</div>
+        {/* Comparison table */}
+        <div className="overflow-hidden rounded-3xl border border-black/10 bg-white shadow-[0_2px_10px_-4px_rgba(0,0,0,0.08)]">
+          {/* Model selectors + images */}
+          <div className="grid grid-cols-2">
+            <div className="p-5 sm:p-8 border-r border-black/10">
+              <select aria-label="Select model A" value={a} onChange={(e) => setA(e.target.value)}
+                className="mb-4 w-full rounded-xl border border-black/10 bg-white px-4 py-2 text-sm text-[#111] outline-none focus:border-black/30">
+                {VEHICLES.map((v) => <option key={v.slug} value={v.slug}>{v.name}</option>)}
+              </select>
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl">
+                <Image src={asset(va.image)} alt={va.name} fill className="object-cover" />
+              </div>
+              <h3 className="mt-4 text-2xl font-semibold">{va.name}</h3>
+              <p className="text-sm text-muted-foreground">{va.tagline}</p>
             </div>
-          );
-        })}
-      </div>
+            <div className="p-5 sm:p-8">
+              <select aria-label="Select model B" value={b} onChange={(e) => setB(e.target.value)}
+                className="mb-4 w-full rounded-xl border border-black/10 bg-white px-4 py-2 text-sm text-[#111] outline-none focus:border-black/30">
+                {VEHICLES.map((v) => <option key={v.slug} value={v.slug}>{v.name}</option>)}
+              </select>
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl">
+                <Image src={asset(vb.image)} alt={vb.name} fill className="object-cover" />
+              </div>
+              <h3 className="mt-4 text-2xl font-semibold">{vb.name}</h3>
+              <p className="text-sm text-muted-foreground">{vb.tagline}</p>
+            </div>
+          </div>
 
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link href={`/configure/${va.slug}`}><Button>Reserve {va.name}</Button></Link>
-        <Link href={`/configure/${vb.slug}`}><Button variant="outline">Reserve {vb.name}</Button></Link>
+          {/* Spec rows */}
+          {ROWS.map((row, i) => (
+            <div key={row.label} className={`grid grid-cols-[1fr_1fr_1fr] items-center px-5 py-4 text-sm sm:px-8 ${i % 2 === 1 ? "bg-black/[0.02]" : ""}`}>
+              <div className="text-xs uppercase tracking-widest text-muted-foreground">{row.label}</div>
+              <div className="font-semibold text-center">{row.get(va)}</div>
+              <div className="font-semibold text-center">{row.get(vb)}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* CTA */}
+        <div className="mt-10 flex flex-wrap gap-3">
+          <a href={`/configure/${va.slug}`} className="btn-primary-red">Reserve {va.name}</a>
+          <a href={`/configure/${vb.slug}`} className="btn-secondary-light">Reserve {vb.name}</a>
+        </div>
       </div>
     </div>
   );
