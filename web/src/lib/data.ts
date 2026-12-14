@@ -25,13 +25,17 @@ export type Vehicle = {
 
 const W = (n: string, p: number, rd?: number): WheelOption => ({ name: n, price: p, rangeDelta: rd });
 
+/** basePath-aware asset URL (the static export lives at /teslapromosales-clone) */
+export const BP = process.env.NEXT_PUBLIC_EXPORT === "true" ? "/teslapromosales-clone" : "";
+export const asset = (p: string) => `${BP}${p}`;
+
 export const VEHICLES: Vehicle[] = [
   {
     slug: "model-3", name: "Model 3", short: "Model 3", category: "Sedan", categoryLabel: "Sport Sedan",
     tagline: "The benchmark electric sedan. Minimalist interior, blistering acceleration and a range that erases range anxiety.",
     price: 35000, range: 321, zeroToSixty: "5.8 sec 0-60mph", topSpeed: "125 mph",
     seating: "5 adults", drive: "Rear-Wheel Drive", charging: "255 kW Max",
-    image: "/images/model-3/1786456649097-83nmlc.jpeg",
+    image: asset("/images/model-3/1786456649097-83nmlc.jpeg"),
     colors: [
       { name: "Pearl White Multi-Coat", price: 1000, swatch: "#f2f3f2" },
       { name: "Diamond black", price: 1500, swatch: "#17181a" },
@@ -46,7 +50,7 @@ export const VEHICLES: Vehicle[] = [
     tagline: "The versatile electric SUV. Seven-seat capability, cavernous storage and the same relentless performance.",
     price: 45000, range: 344, zeroToSixty: "5.4 s 0-60", topSpeed: "125 mph",
     seating: "5 adults", drive: "Dual Motor All-Wheel Drive", charging: "250 kW Max",
-    image: "/images/model-y/1786460456052-fwidzj.jpeg",
+    image: asset("/images/model-y/1786460456052-fwidzj.jpeg"),
     colors: [
       { name: "Solid Black", price: 0, swatch: "#17181a" },
       { name: "Pearl White", price: 1000, swatch: "#f2f3f2" },
@@ -66,7 +70,7 @@ export const VEHICLES: Vehicle[] = [
     tagline: "Plaid. Unmatched. Tri-motor all-wheel drive with the quickest acceleration of any production car.",
     price: 59899, range: 325, zeroToSixty: "4.4 s 0-60", topSpeed: "125 mph",
     seating: "5 adults", drive: "Dual Motor All-Wheel Drive", charging: "250 KW Max", hp: "1,020 hp tri-motor",
-    image: "/images/model-yl/1786546727924-akh3sw.jpeg",
+    image: asset("/images/model-yl/1786546727924-akh3sw.jpeg"),
     colors: [
       { name: "Solid Black", price: 0, swatch: "#17181a" },
       { name: "Pearl White", price: 1000, swatch: "#f2f3f2" },
@@ -86,7 +90,7 @@ export const VEHICLES: Vehicle[] = [
     tagline: "Ultra-hard stainless exoskeleton, adaptive air suspension and 11,000 lb of towing capability.",
     price: 68900, range: 325, zeroToSixty: "2.6 s 0-60", topSpeed: "130 mph",
     seating: "5 adults", drive: "Tri Motor All-Wheel Drive", charging: "250 kW Max", hp: "845 hp",
-    image: "/images/cybertruck/1786461624407-ppma3k.jpeg",
+    image: asset("/images/cybertruck/1786461624407-ppma3k.jpeg"),
     colors: [{ name: "Stainless", price: 0, swatch: "#b8bcc0" }],
     interiors: [
       { name: "All Black", price: 0 },

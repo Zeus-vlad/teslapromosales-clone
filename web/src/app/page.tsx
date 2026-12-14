@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { asset } from "@/lib/data";
 import { VEHICLES, TESTIMONIALS, WHY } from "@/lib/data";
 import { VehicleCard } from "@/components/vehicle-card";
 import { Button } from "@/components/ui/button";
@@ -12,7 +13,7 @@ export default function HomePage() {
     <>
       {/* hero */}
       <section className="relative flex min-h-[86vh] items-center overflow-hidden">
-        <Image src="/images/hero-VGtJftgy.jpg" alt="Tesla Drive Elevate" fill priority className="object-cover" sizes="100vw" />
+        <Image src={asset("/images/hero-VGtJftgy.jpg")} alt="Tesla Drive Elevate" fill priority className="object-cover" sizes="100vw" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6">
           <Badge className="bg-white/10 text-white backdrop-blur">New 2026 Lineup Available</Badge>
