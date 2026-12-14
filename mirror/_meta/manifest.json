@@ -1,0 +1,194 @@
+{
+ "files": {
+  "_meta/sitemap.xml": 615,
+  "pages/index.html": 76012,
+  "pages/vehicles.html": 53997,
+  "pages/inventory.html": 66168,
+  "pages/invest.html": 33459,
+  "pages/portfolio.html": 24763,
+  "pages/reserve.html": 46602,
+  "pages/compare.html": 42911,
+  "pages/about.html": 22036,
+  "pages/contact.html": 24865,
+  "pages/support.html": 28160,
+  "pages/track/lookup.html": 21984,
+  "pages/auth.html": 21387,
+  "pages/vehicles/model-3.html": 37395,
+  "pages/configure/model-3.html": 36476,
+  "pages/vehicles/model-y.html": 38744,
+  "pages/configure/model-y.html": 37874,
+  "pages/vehicles/model-yl.html": 38918,
+  "pages/configure/model-yl.html": 38010,
+  "pages/vehicles/cybertruck.html": 40415,
+  "pages/configure/cybertruck.html": 37328,
+  "pages/track/TES-.html": 21893,
+  "assets/hero-VGtJftgy.jpg": 85218,
+  "assets/styles-DwDy7ZFb.css": 120892,
+  "assets/index-DkxOfGYN.js": 504697,
+  "assets/jsx-runtime-DUAcabCT.js": 1066,
+  "assets/auth-middleware-DxYLl3Mw.js": 43480,
+  "assets/useStore-7h3YgbZH.js": 18495,
+  "assets/link-BQ3AusoJ.js": 7935,
+  "assets/matchContext-DcmFOHbe.js": 190,
+  "assets/useRouter-BgNLAmZd.js": 179,
+  "assets/utils-DiniTgF1.js": 634,
+  "assets/invariant-DEEwAagU.js": 60,
+  "assets/redirect-CaDPrkdo.js": 946,
+  "assets/react-6OGjdfot.js": 7527,
+  "assets/routes-BWFnh6sh.js": 224,
+  "assets/routes-CNFfP5hF.js": 13711,
+  "assets/pricing-qXHd36HR.js": 912,
+  "assets/shield-DMMnHEj1.js": 261,
+  "assets/star-DkXSV9aB.js": 461,
+  "assets/hero-UJ31D8uj.js": 49,
+  "assets/VehicleCard-9qzOzGT4.js": 3962,
+  "assets/routes-CTeGZHWR.js": 200,
+  "__l5e/events.1aaeb38f4bee2c20.js": 34695,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-3/1786456649097-83nmlc.jpeg": 5468325,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-y/1786460456052-fwidzj.jpeg": 4415996,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-yl/1786546727924-akh3sw.jpeg": 2354047,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/cybertruck/1786461624407-ppma3k.jpeg": 5109325,
+  "assets/modely-BSoK9Xhb.jpg": 45251,
+  "assets/vehicles-lz1tLCPy.js": 141,
+  "assets/vehicles.index-D0L_jik3.js": 173,
+  "assets/vehicles.index-BWkeQ39x.js": 194,
+  "assets/vehicles.index-c4AWJRtc.js": 210,
+  "assets/vehicles.index-u2-80a6z.js": 3950,
+  "assets/search-CjXKLstT.js": 163,
+  "assets/inventory-BWJI9SYY.js": 4915,
+  "assets/inventory-CTeGZHWR.js": 200,
+  "assets/inventory-DlQkB-ct.js": 222,
+  "assets/invest-Ct7CjoAm.js": 22410,
+  "assets/useQuery-DgwD8-o_.js": 96,
+  "assets/useServerFn-CH7pNdX2.js": 436,
+  "assets/SimulationDisclosure-CEFFHZQS.js": 411730,
+  "assets/bitcoin-BIs94nGA.js": 328,
+  "assets/check-BLhLFN8i.js": 113,
+  "assets/investment-orders-x0gc3Lpt.js": 1322,
+  "assets/portfolio-CBFhhwwA.js": 54123,
+  "assets/reserve-B_nLQKJL.js": 3537,
+  "assets/arrow-right-DgxGf5fL.js": 154,
+  "assets/reserve-CTeGZHWR.js": 200,
+  "assets/reserve-D_Lz8MbV.js": 231,
+  "assets/compare-CTeGZHWR.js": 200,
+  "assets/compare-CtpwpX_A.js": 223,
+  "assets/compare-De4fpYLe.js": 2823,
+  "assets/about-B07ZzYm6.js": 2365,
+  "assets/contact-BYJwNy_z.js": 5509,
+  "assets/mail-De30HU90.js": 2487,
+  "assets/loader-circle-ferWGAWR.js": 133,
+  "assets/reservations.functions-8MWnF_if.js": 1901,
+  "assets/support-CEGG_5qb.js": 4112,
+  "assets/truck-BIOWHdSj.js": 395,
+  "assets/track._number-CaiWfxqK.js": 6127,
+  "assets/package-DvOEjmAV.js": 361,
+  "assets/auth-Nb-ClhkY.js": 3076,
+  "assets/vehicles._slug-0zVGcJET.js": 208,
+  "assets/vehicles._slug-Cd8zda4i.js": 414,
+  "assets/vehicles._slug-Cq9b2BG7.js": 7001,
+  "assets/arrow-left-BQ4cjZOx.js": 154,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-3/1786456653661-2s24pz.jpeg": 1755164,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-3/1786456656275-e7x34r.jpeg": 1051970,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-3/1786456657709-8w21rr.jpeg": 1025853,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-3/1786456659220-4qq7ew.jpeg": 1111771,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-3/1786456661057-xsd2yw.jpeg": 1095167,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-3/1786456662760-n60f8g.jpeg": 1110079,
+  "assets/configure._vehicleId-0zVGcJET.js": 208,
+  "assets/configure._vehicleId-BW3zLHzH.js": 21350,
+  "assets/configure._vehicleId-CXWyuS9u.js": 429,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-y/1786460463581-bpazp5.jpeg": 1512839,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-y/1786460466145-1rlat8.jpeg": 1332822,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-y/1786460469281-zbd196.jpeg": 1114481,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-y/1786460471725-lzwcyl.jpeg": 1946377,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-y/1786460475243-18jcwp.jpeg": 2086978,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-y/1786460479357-9lsywy.jpeg": 5463277,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-yl/1786546732446-fx1b70.jpeg": 4013318,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-yl/1786546736669-wd5u8n.jpeg": 3275943,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-yl/1786546740484-t7flbj.jpeg": 2426439,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-yl/1786546743529-cfy63z.jpeg": 3775849,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-yl/1786546747263-pyve6u.jpeg": 2547423,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/model-yl/1786546749720-5ndx12.jpeg": 2128062,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/cybertruck/1786461630213-olr7gs.jpeg": 4068541,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/cybertruck/1786461636765-hgn3fg.jpeg": 8460403,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/cybertruck/1786461646249-750gtu.jpeg": 290277,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/cybertruck/1786461648058-u80o55.jpeg": 1830617,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/cybertruck/1786461651309-ert4cf.jpeg": 1538280,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/cybertruck/1786461654138-uj6lcd.jpeg": 2595992,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/cybertruck/1786461657707-bwzlqh.jpeg": 3655606,
+  "external/gxyljkfaarohbyfjmxpc.supabase.co/storage/v1/object/sign/vehicle-images/cybertruck/1786461674423-5twjtc.jpeg": 2089094
+ },
+ "api_hints": [
+  "/api/broadcast"
+ ],
+ "page_headers": {
+  "/": {
+   "status": 200
+  },
+  "/vehicles": {
+   "status": 200
+  },
+  "/inventory": {
+   "status": 200
+  },
+  "/invest": {
+   "status": 200
+  },
+  "/portfolio": {
+   "status": 200
+  },
+  "/reserve": {
+   "status": 200
+  },
+  "/compare": {
+   "status": 200
+  },
+  "/about": {
+   "status": 200
+  },
+  "/contact": {
+   "status": 200
+  },
+  "/support": {
+   "status": 200
+  },
+  "/track/lookup": {
+   "status": 200
+  },
+  "/auth": {
+   "status": 200
+  },
+  "/vehicles/model-3": {
+   "status": 200
+  },
+  "/configure/model-3": {
+   "status": 200
+  },
+  "/vehicles/model-y": {
+   "status": 200
+  },
+  "/configure/model-y": {
+   "status": 200
+  },
+  "/vehicles/model-yl": {
+   "status": 200
+  },
+  "/configure/model-yl": {
+   "status": 200
+  },
+  "/vehicles/cybertruck": {
+   "status": 200
+  },
+  "/configure/cybertruck": {
+   "status": 200
+  },
+  "/track/TES-": {
+   "status": 200
+  }
+ },
+ "errors": [],
+ "crawl": {
+  "pages": 21,
+  "assets_same": 64,
+  "assets_ext": 52
+ }
+}

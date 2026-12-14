@@ -1,0 +1,65 @@
+{
+ "/": {
+  "status": 200
+ },
+ "/vehicles": {
+  "status": 200
+ },
+ "/inventory": {
+  "status": 200
+ },
+ "/invest": {
+  "status": 200
+ },
+ "/portfolio": {
+  "status": 200
+ },
+ "/reserve": {
+  "status": 200
+ },
+ "/compare": {
+  "status": 200
+ },
+ "/about": {
+  "status": 200
+ },
+ "/contact": {
+  "status": 200
+ },
+ "/support": {
+  "status": 200
+ },
+ "/track/lookup": {
+  "status": 200
+ },
+ "/auth": {
+  "status": 200
+ },
+ "/vehicles/model-3": {
+  "status": 200
+ },
+ "/configure/model-3": {
+  "status": 200
+ },
+ "/vehicles/model-y": {
+  "status": 200
+ },
+ "/configure/model-y": {
+  "status": 200
+ },
+ "/vehicles/model-yl": {
+  "status": 200
+ },
+ "/configure/model-yl": {
+  "status": 200
+ },
+ "/vehicles/cybertruck": {
+  "status": 200
+ },
+ "/configure/cybertruck": {
+  "status": 200
+ },
+ "/track/TES-": {
+  "status": 200
+ }
+}

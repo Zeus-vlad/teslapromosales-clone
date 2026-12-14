@@ -1,0 +1,1 @@
+var e=`/assets/hero-VGtJftgy.jpg`;export{e as t};

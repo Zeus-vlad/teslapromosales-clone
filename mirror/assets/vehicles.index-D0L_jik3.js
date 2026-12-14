@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-DUAcabCT.js";import{t}from"./vehicles.index-BWkeQ39x.js";var n=e(),r=()=>(0,n.jsx)(t,{text:`Nothing here.`});export{r as notFoundComponent};

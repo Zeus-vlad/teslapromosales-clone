@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/vehicles</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/inventory</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/reserve</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/compare</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/about</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/contact</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/support</loc><changefreq>weekly</changefreq></url>
+</urlset>

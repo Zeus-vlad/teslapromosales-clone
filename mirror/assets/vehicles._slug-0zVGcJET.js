@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-DUAcabCT.js";var t=e(),n=()=>(0,t.jsx)(`div`,{className:`pt-40 pb-32 text-center text-sm text-muted-foreground`,children:`Vehicle not found.`});export{n as notFoundComponent};
