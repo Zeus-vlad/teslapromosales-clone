@@ -1,7 +1,6 @@
 "use client";
 import * as React from "react";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
+import Link from "next/link";
 
 export default function PortfolioPage() {
   const [holdings, setHoldings] = React.useState<{ symbol: string; name: string; shares: number; avgPrice: number }[]>([]);
@@ -13,7 +12,6 @@ export default function PortfolioPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
 
       <div className="overflow-x-hidden">
         {/* Black hero */}
@@ -33,9 +31,9 @@ export default function PortfolioPage() {
               <div className="rounded-2xl border border-dashed border-black/15 bg-black/[0.02] p-8 text-center sm:p-14">
                 <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Your portfolio is empty.</h2>
                 <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">Start investing in Tesla to build your simulated portfolio and track performance over time.</p>
-                <a href="/invest" className="mt-7 inline-flex min-h-12 items-center rounded-full bg-black px-8 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-black/85">
+                <Link href="/invest" className="mt-7 inline-flex min-h-12 items-center rounded-full bg-black px-8 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-black/85">
                   Start investing
-                </a>
+                </Link>
               </div>
             ) : (
               /* Holdings list */
@@ -72,14 +70,12 @@ export default function PortfolioPage() {
               <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Order history</h2>
               <p className="mt-2 text-sm text-muted-foreground">Your simulated TSLA trades.</p>
               <div className="mt-6 py-10 text-center text-sm text-muted-foreground">
-                No orders yet. <a href="/invest" className="underline hover:text-foreground">Place your first order →</a>
+                No orders yet. <Link href="/invest" className="underline hover:text-foreground">Place your first order →</Link>
               </div>
             </section>
           </div>
         </section>
       </div>
-
-      <SiteFooter />
     </div>
   );
 }

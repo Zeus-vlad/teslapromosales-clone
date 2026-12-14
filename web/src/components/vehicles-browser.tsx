@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import * as React from "react";
 import Image from "next/image";
 import { VEHICLES, asset, type Vehicle } from "@/lib/data";
@@ -142,12 +143,12 @@ function VehicleCardFull({ vehicle: v, index }: { vehicle: Vehicle; index: numbe
 
         {/* Actions */}
         <div className="mt-6 flex flex-wrap gap-2">
-          <a href={`/vehicles/${v.slug}`} className="flex-1 min-w-[120px] rounded-full border border-black/15 bg-white px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-widest text-[#111] transition hover:border-black/30">
+          <Link href={`/vehicles/${v.slug}`} className="flex-1 min-w-[120px] rounded-full border border-black/15 bg-white px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-widest text-[#111] transition hover:border-black/30">
             View Details
-          </a>
-          <a href={`/configure/${v.slug}`} className="flex-1 min-w-[120px] rounded-full bg-black px-4 py-2.5 text-center text-xs font-bold uppercase tracking-widest text-white transition hover:bg-black/85">
+          </Link>
+          <Link href={`/configure/${v.slug}`} className="flex-1 min-w-[120px] rounded-full bg-black px-4 py-2.5 text-center text-xs font-bold uppercase tracking-widest text-white transition hover:bg-black/85">
             Reserve
-          </a>
+          </Link>
         </div>
       </div>
     </article>

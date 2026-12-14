@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV = [
@@ -71,13 +72,13 @@ export function SiteHeader() {
         } translate-y-0`}
       >
         <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 sm:px-6 md:px-12 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-4">
-          <a aria-label="Tesla Drive Elevate home" className={`flex min-w-0 items-center leading-none ${textColor} active`} href="/">
+          <Link aria-label="Tesla Drive Elevate home" className={`flex min-w-0 items-center leading-none ${textColor} active`} href="/">
             <Logo className={logoColor ? "" : ""} />
-          </a>
+          </Link>
 
           <nav className="hidden min-w-0 items-center justify-end gap-0 xl:flex">
             {NAV.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 className={`${navBase} ${isActive(item.href) ? (onDark ? "text-white" : "text-foreground") : (onDark ? "text-white/75" : "text-muted-foreground")}`}
                 href={item.href}
@@ -85,19 +86,19 @@ export function SiteHeader() {
                 aria-current={isActive(item.href) ? "page" : undefined}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            <a aria-label="Sign in" href="/auth" className={iconBtn}>
+            <Link aria-label="Sign in" href="/auth" className={iconBtn}>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-user h-4 w-4">
                 <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
               </svg>
-            </a>
-            <a className="hidden rounded-full bg-black px-5 py-2 text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-black/85 xl:inline-flex" href="/reserve">
+            </Link>
+            <Link className="hidden rounded-full bg-black px-5 py-2 text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-black/85 xl:inline-flex" href="/reserve">
               Reserve
-            </a>
+            </Link>
             <button className={menuBtn} onClick={() => setOpen(!open)} aria-label="Menu">
               {open ? (
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-x h-5 w-5"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
@@ -120,14 +121,14 @@ export function SiteHeader() {
           </div>
           <nav className="flex flex-1 flex-col justify-center gap-0 overflow-y-auto overscroll-contain px-5 py-2 sm:px-8">
             {NAV.map((item) => (
-              <a key={item.href} className="group flex items-center justify-between gap-3 border-b border-white/10 py-3.5 text-2xl font-medium tracking-tight text-white transition hover:text-white" href={item.href}>
+              <Link key={item.href} className="group flex items-center justify-between gap-3 border-b border-white/10 py-3.5 text-2xl font-medium tracking-tight text-white transition hover:text-white" href={item.href}>
                 <span className="min-w-0 truncate">{item.label}</span>
                 <span className="shrink-0 text-lg text-white/60 transition group-hover:translate-x-1 group-hover:text-white">→</span>
-              </a>
+              </Link>
             ))}
           </nav>
           <div className="shrink-0 p-5 sm:p-8">
-            <a className="btn-secondary-light w-full" href="/reserve">Reserve Yours</a>
+            <Link className="btn-secondary-light w-full" href="/reserve">Reserve Yours</Link>
           </div>
         </div>
       </div>

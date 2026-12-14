@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
+import Link from "next/link";
 import { VehicleCard } from "@/components/vehicle-card";
 import { VEHICLES, asset } from "@/lib/data";
 
@@ -32,7 +31,6 @@ const ICONS: Record<string, string> = {
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
 
       {/* ===== HERO ===== */}
       <section className="relative min-h-[100svh] w-full overflow-hidden">
@@ -66,9 +64,9 @@ export default function HomePage() {
               Experience the world&apos;s most advanced electric vehicles — curated, delivered, and supported for a lifetime.
             </p>
             <div className="mt-10 flex flex-wrap gap-3 animate-fade-up" style={{ animationDelay: "300ms" }}>
-              <a href="/vehicles" className="btn-primary-red">Explore Vehicles</a>
-              <a href="/reserve" className="btn-ghost-light">Reserve Yours</a>
-              <a href="/contact" className="btn-ghost-light">Book Test Drive</a>
+              <Link href="/vehicles" className="btn-primary-red">Explore Vehicles</Link>
+              <Link href="/reserve" className="btn-ghost-light">Reserve Yours</Link>
+              <Link href="/contact" className="btn-ghost-light">Book Test Drive</Link>
             </div>
           </div>
         </div>
@@ -88,9 +86,9 @@ export default function HomePage() {
               <div className="text-xs font-semibold uppercase tracking-[0.3em] text-[#666]">The Lineup</div>
               <h2 className="mt-3 text-4xl font-semibold tracking-tight text-[#111] md:text-5xl">Featured vehicles.</h2>
             </div>
-            <a href="/inventory" className="hidden text-sm uppercase tracking-widest text-[#666] hover:text-[#111] md:inline">
+            <Link href="/inventory" className="hidden text-sm uppercase tracking-widest text-[#666] hover:text-[#111] md:inline">
               View Inventory →
-            </a>
+            </Link>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {VEHICLES.map((v, i) => (
@@ -156,9 +154,9 @@ export default function HomePage() {
                 <div className="text-xs font-semibold uppercase tracking-widest text-[#666]">Estimated Price</div>
                 <div className="mt-1 text-3xl font-semibold text-[#111] tabular-nums">$45,000</div>
               </div>
-              <a href="/configure/model-3" className="btn-primary-red w-full justify-center">
+              <Link href="/configure/model-3" className="btn-primary-red w-full justify-center">
                 Open Full Configurator
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -237,13 +235,11 @@ export default function HomePage() {
             Configure your build, place a fully refundable $250 deposit, and we&apos;ll take it from there.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <a href="/reserve" className="btn-primary-red">Reserve Yours</a>
-            <a href="/compare" className="btn-secondary-light">Compare Models</a>
+            <Link href="/reserve" className="btn-primary-red">Reserve Yours</Link>
+            <Link href="/compare" className="btn-secondary-light">Compare Models</Link>
           </div>
         </div>
       </section>
-
-      <SiteFooter />
     </div>
   );
 }

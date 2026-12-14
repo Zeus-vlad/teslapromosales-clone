@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import * as React from "react";
 import Image from "next/image";
 import { VEHICLES, asset, type Vehicle } from "@/lib/data";
@@ -91,8 +92,8 @@ export function CompareView() {
 
         {/* CTA */}
         <div className="mt-10 flex flex-wrap gap-3">
-          <a href={`/configure/${va.slug}`} className="btn-primary-red">Reserve {va.name}</a>
-          <a href={`/configure/${vb.slug}`} className="btn-secondary-light">Reserve {vb.name}</a>
+          <Link href={`/configure/${va.slug}`} className="btn-primary-red">Reserve {va.name}</Link>
+          <Link href={`/configure/${vb.slug}`} className="btn-secondary-light">Reserve {vb.name}</Link>
         </div>
       </div>
     </div>

@@ -1,7 +1,5 @@
 "use client";
 import * as React from "react";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 
 const TOPICS = [
   { icon: "truck", title: "Delivery", desc: "Track and schedule your white-glove delivery." },
@@ -24,7 +22,6 @@ const ICON_SVGS: Record<string, React.ReactNode> = {
 export default function SupportPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
 
       <div className="pt-32 pb-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -69,8 +66,6 @@ export default function SupportPage() {
           </div>
         </div>
       </div>
-
-      <SiteFooter />
     </div>
   );
 }

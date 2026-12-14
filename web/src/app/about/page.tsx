@@ -1,7 +1,5 @@
 "use client";
 import Image from "next/image";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 import { asset } from "@/lib/data";
 
 const STATS = [
@@ -14,7 +12,6 @@ const STATS = [
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
 
       {/* Hero */}
       <section className="relative min-h-[70vh] overflow-hidden">
@@ -52,8 +49,6 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
-
-      <SiteFooter />
     </div>
   );
 }

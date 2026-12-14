@@ -1,8 +1,7 @@
 "use client";
+import Link from "next/link";
 import Image from "next/image";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
-import { INVENTORY, VEHICLES, asset } from "@/lib/data";
+import { INVENTORY, vehicleByRef, asset } from "@/lib/data";
 
 const STATUS_STYLES: Record<string, string> = {
   "In stock": "bg-emerald-50 text-emerald-700 border-emerald-200",
@@ -13,7 +12,6 @@ const STATUS_STYLES: Record<string, string> = {
 export default function InventoryPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
 
       <div className="pt-32 pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -29,7 +27,7 @@ export default function InventoryPage() {
           {/* Mobile list */}
           <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:hidden">
             {INVENTORY.map((unit) => {
-              const vehicle = VEHICLES.find((v) => v.slug === unit.vehicle);
+              const vehicle = vehicleByRef(unit.vehicle);
               return (
                 <div key={unit.sku} className="flex items-center gap-3 rounded-2xl border border-black/10 bg-white p-3 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.08)]">
                   {vehicle && (
@@ -50,9 +48,9 @@ export default function InventoryPage() {
                       <span className="font-mono text-[10px] text-muted-foreground">{unit.sku}</span>
                     </div>
                   </div>
-                  <a href={`/configure/${unit.vehicle}`} className="shrink-0 rounded-full bg-black px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-white transition hover:bg-black/85">
+                  <Link href={`/configure/${vehicle?.slug ?? unit.vehicle}`} className="shrink-0 rounded-full bg-black px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-white transition hover:bg-black/85">
                     Reserve
-                  </a>
+                  </Link>
                 </div>
               );
             })}
@@ -73,7 +71,7 @@ export default function InventoryPage() {
               </thead>
               <tbody>
                 {INVENTORY.map((unit) => {
-                  const vehicle = VEHICLES.find((v) => v.slug === unit.vehicle);
+                  const vehicle = vehicleByRef(unit.vehicle);
                   return (
                     <tr key={unit.sku} className="border-b border-black/5 transition hover:bg-[#fafafa] last:border-0">
                       <td className="px-6 py-4">
@@ -96,9 +94,9 @@ export default function InventoryPage() {
                         </span>
                       </td>
                       <td className="px-6 py-4 text-right">
-                        <a href={`/configure/${unit.vehicle}`} className="inline-flex rounded-full bg-black px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-white transition hover:bg-black/85">
+                        <Link href={`/configure/${vehicle?.slug ?? unit.vehicle}`} className="inline-flex rounded-full bg-black px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-white transition hover:bg-black/85">
                           Reserve
-                        </a>
+                        </Link>
                       </td>
                     </tr>
                   );
@@ -108,8 +106,6 @@ export default function InventoryPage() {
           </div>
         </div>
       </div>
-
-      <SiteFooter />
     </div>
   );
 }

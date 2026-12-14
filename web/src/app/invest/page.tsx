@@ -1,7 +1,5 @@
 "use client";
 import * as React from "react";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 
 const RANGES = ["1D", "1W", "1M", "3M", "1Y"];
 
@@ -10,7 +8,6 @@ export default function InvestPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
 
       {/* Black hero */}
       <section className="relative bg-black pt-32 pb-16 sm:pt-40 sm:pb-20">
@@ -89,8 +86,6 @@ export default function InvestPage() {
           </section>
         </div>
       </section>
-
-      <SiteFooter />
     </div>
   );
 }

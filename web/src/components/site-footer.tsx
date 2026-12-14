@@ -35,7 +35,7 @@ export function SiteFooter() {
                 { label: "Cybertruck", href: "/vehicles/cybertruck" },
               ].map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="hover:text-[color:var(--tesla-red)]">{l.label}</a>
+                  <Link href={l.href} className="hover:text-[color:var(--tesla-red)]">{l.label}</Link>
                 </li>
               ))}
             </ul>
@@ -52,7 +52,7 @@ export function SiteFooter() {
                 { label: "Reserve", href: "/reserve" },
               ].map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="hover:text-[color:var(--tesla-red)]">{l.label}</a>
+                  <Link href={l.href} className="hover:text-[color:var(--tesla-red)]">{l.label}</Link>
                 </li>
               ))}
             </ul>
@@ -84,7 +84,7 @@ export function SiteFooter() {
           <div className="flex gap-6">
             <a href="#" className="hover:text-foreground">Privacy Policy</a>
             <a href="#" className="hover:text-foreground">Terms</a>
-            <a href="/contact" className="hover:text-foreground">Contact</a>
+            <Link href="/contact" className="hover:text-foreground">Contact</Link>
           </div>
         </div>
       </div>

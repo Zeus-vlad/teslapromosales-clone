@@ -1,7 +1,5 @@
 "use client";
 import * as React from "react";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 
 export default function AuthPage() {
   const [mode, setMode] = React.useState<"signin" | "signup">("signin");
@@ -23,7 +21,6 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
 
       <div className="grid min-h-screen place-items-center bg-background px-6">
         <div className="w-full max-w-md rounded-3xl border border-black/10 bg-white shadow-[0_2px_10px_-4px_rgba(0,0,0,0.08)] p-8">
@@ -66,8 +63,6 @@ export default function AuthPage() {
           </p>
         </div>
       </div>
-
-      <SiteFooter />
     </div>
   );
 }

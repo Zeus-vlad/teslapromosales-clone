@@ -1,8 +1,7 @@
 "use client";
 import * as React from "react";
+import Link from "next/link";
 import Image from "next/image";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 import { VEHICLES, asset } from "@/lib/data";
 
 export default function ReservePage() {
@@ -11,7 +10,6 @@ export default function ReservePage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
 
       <div className="pt-32 pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -30,15 +28,15 @@ export default function ReservePage() {
               <input type="text" placeholder="Search models…" value={search} onChange={(e) => setSearch(e.target.value)}
                 className="w-full rounded-full border border-black/10 bg-white py-2.5 pl-11 pr-4 text-sm outline-none focus:border-black/30" />
             </div>
-            <a href="/track/lookup" className="text-sm text-muted-foreground hover:text-foreground">
+            <Link href="/track/lookup" className="text-sm text-muted-foreground hover:text-foreground">
               Have a reservation? Track it →
-            </a>
+            </Link>
           </div>
 
           {/* Vehicle cards */}
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((v, i) => (
-              <a key={v.slug} href={`/configure/${v.slug}`}
+              <Link key={v.slug} href={`/configure/${v.slug}`}
                 className="group relative flex flex-col overflow-hidden rounded-3xl border border-black/10 bg-white shadow-[0_2px_10px_-4px_rgba(0,0,0,0.08)] transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)] hover:border-black/20"
                 style={{ animation: `fade-up 0.7s ${i * 120}ms both` }}>
                 <div className="aspect-[16/10] overflow-hidden bg-[#f4f4f4]">
@@ -61,13 +59,11 @@ export default function ReservePage() {
                     </span>
                   </div>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
       </div>
-
-      <SiteFooter />
     </div>
   );
 }

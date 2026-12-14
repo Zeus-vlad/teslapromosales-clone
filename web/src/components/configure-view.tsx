@@ -1,9 +1,8 @@
 "use client";
+import Link from "next/link";
 import * as React from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 import { VEHICLES, asset } from "@/lib/data";
 
 const STEPS = ["Exterior", "Wheels", "Interior"];
@@ -32,7 +31,6 @@ export default function ConfigurePage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
 
       <div className="pt-28 pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -192,17 +190,15 @@ export default function ConfigurePage() {
                     <span className="font-semibold tabular-nums">${deposit}</span>
                   </div>
                 </div>
-                <a href={`/reserve`} className="mt-6 block w-full rounded-full bg-black px-6 py-4 text-center text-sm font-bold uppercase tracking-widest text-white transition hover:bg-black/85">
+                <Link href={`/reserve`} className="mt-6 block w-full rounded-full bg-black px-6 py-4 text-center text-sm font-bold uppercase tracking-widest text-white transition hover:bg-black/85">
                   Reserve — ${deposit} Due Today
-                </a>
+                </Link>
                 <p className="mt-3 text-center text-xs text-muted-foreground">Fully refundable. No credit check required.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      <SiteFooter />
     </div>
   );
 }

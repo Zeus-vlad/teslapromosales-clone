@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import Image from "next/image";
 import { asset } from "@/lib/data";
 
@@ -58,13 +59,13 @@ export function VehicleCard({ vehicle, index = 0 }: { vehicle: Vehicle; index?: 
 
         {/* Actions */}
         <div className="mt-5 flex items-center justify-between">
-          <a
+          <Link
             href={`/vehicles/${vehicle.slug}`}
             className="text-sm font-medium text-[#111] underline-offset-4 hover:underline"
           >
             View Details
-          </a>
-          <a
+          </Link>
+          <Link
             href={`/configure/${vehicle.slug}`}
             className="inline-flex items-center gap-1.5 rounded-full bg-[#111] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-black"
           >
@@ -72,7 +73,7 @@ export function VehicleCard({ vehicle, index = 0 }: { vehicle: Vehicle; index?: 
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-right h-3.5 w-3.5">
               <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
             </svg>
-          </a>
+          </Link>
         </div>
       </div>
     </article>

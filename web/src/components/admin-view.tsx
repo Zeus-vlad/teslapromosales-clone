@@ -1,9 +1,8 @@
 "use client";
 import * as React from "react";
+import Link from "next/link";
 import Image from "next/image";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
-import { VEHICLES, INVENTORY, asset } from "@/lib/data";
+import { VEHICLES, INVENTORY, vehicleByRef, asset } from "@/lib/data";
 
 type Tab = "overview" | "reservations" | "investments" | "vehicles" | "test_drives" | "messages";
 
@@ -80,15 +79,13 @@ export function AdminView() {
   if (!session) {
     return (
       <div className="min-h-screen bg-background text-foreground">
-        <SiteHeader />
         <div className="grid min-h-[70vh] place-items-center px-6">
           <div className="max-w-md rounded-3xl border border-black/10 bg-white shadow-[0_2px_10px_-4px_rgba(0,0,0,0.08)] p-10 text-center">
             <div className="text-2xl font-semibold">Forbidden</div>
             <p className="mt-3 text-sm text-muted-foreground">You need to be signed in to access the admin console.</p>
-            <a href="/auth" className="btn-ghost-light mt-6 inline-flex">Sign in</a>
+            <Link href="/auth" className="btn-ghost-light mt-6 inline-flex">Sign in</Link>
           </div>
         </div>
-        <SiteFooter />
       </div>
     );
   }
@@ -100,7 +97,6 @@ export function AdminView() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
 
       <div className="pt-28 pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -138,8 +134,6 @@ export function AdminView() {
           {tab === "messages" && <MessagesTab />}
         </div>
       </div>
-
-      <SiteFooter />
     </div>
   );
 }
@@ -303,7 +297,7 @@ function VehiclesTab() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {INVENTORY.map((unit) => {
-          const vehicle = VEHICLES.find((v) => v.slug === unit.vehicle);
+          const vehicle = vehicleByRef(unit.vehicle);
           return (
             <div key={unit.sku} className="overflow-hidden rounded-2xl border border-black/10 bg-white">
               <div className="aspect-[16/9] w-full bg-black/[0.04]">

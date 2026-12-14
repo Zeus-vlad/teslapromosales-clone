@@ -1,8 +1,6 @@
 "use client";
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 
 export default function TrackLookupPage() {
   const [query, setQuery] = React.useState("");
@@ -15,7 +13,6 @@ export default function TrackLookupPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
 
       <div className="pt-32 pb-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
@@ -45,8 +42,6 @@ export default function TrackLookupPage() {
           </div>
         </div>
       </div>
-
-      <SiteFooter />
     </div>
   );
 }

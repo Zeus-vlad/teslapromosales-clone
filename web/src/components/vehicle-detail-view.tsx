@@ -1,9 +1,8 @@
 "use client";
 import * as React from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 import { VEHICLES, asset } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -20,15 +19,14 @@ export default function VehicleDetailPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
 
       <div className="w-full overflow-x-hidden pt-24 pb-16 sm:pt-32 sm:pb-24">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           {/* Back link */}
-          <a href="/vehicles" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#666] hover:text-[#111]">
+          <Link href="/vehicles" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#666] hover:text-[#111]">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
             All Vehicles
-          </a>
+          </Link>
 
           {/* Main grid */}
           <div className="mt-6 grid gap-8 sm:mt-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
@@ -98,16 +96,14 @@ export default function VehicleDetailPage() {
 
               {/* CTA */}
               <div className="mt-8">
-                <a href={`/configure/${v.slug}`} className="block w-full rounded-full bg-black px-6 py-4 text-center text-sm font-bold uppercase tracking-widest text-white transition hover:bg-black/85">
+                <Link href={`/configure/${v.slug}`} className="block w-full rounded-full bg-black px-6 py-4 text-center text-sm font-bold uppercase tracking-widest text-white transition hover:bg-black/85">
                   Reserve This Vehicle
-                </a>
+                </Link>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      <SiteFooter />
     </div>
   );
 }
