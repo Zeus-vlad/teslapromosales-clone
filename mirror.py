@@ -232,6 +232,7 @@ if not TOKEN:
     sys.exit(0)
 
 subprocess.run(["git", "init", "-b", "mirror"], check=True)
+subprocess.run(["git", "checkout", "-B", "mirror"], check=True)
 subprocess.run(["git", "config", "user.email", "sonny@corleone.family"], check=True)
 subprocess.run(["git", "config", "user.name", "Sonny"], check=True)
 subprocess.run(["git", "add", "-A"], check=True)
