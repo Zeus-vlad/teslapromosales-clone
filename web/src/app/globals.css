@@ -2,6 +2,9 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ============================================================
+   Design tokens — extracted from the original's compiled CSS
+   ============================================================ */
 :root {
   --radius: .75rem;
   --background: oklch(100% 0 0);
@@ -76,9 +79,129 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/* ============================================================
+   Base layer — matches the original's @layer base
+   ============================================================ */
 @layer base {
   * { @apply border-border; }
-  html { scroll-behavior: smooth; }
-  body { @apply bg-background text-foreground font-sans antialiased; }
-  ::selection { background: var(--foreground); color: var(--background); }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  img, svg, video, canvas { max-width: 100%; }
+  h1, h2, h3, h4, p, li, a, span, td, th { overflow-wrap: break-word; }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -.03em;
+    font-weight: 600;
+  }
+}
+
+/* ============================================================
+   Custom classes — extracted verbatim from the original CSS
+   ============================================================ */
+@layer components {
+  .btn-primary-red {
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: #fff;
+    background: #111;
+    border-radius: 9999px;
+    justify-content: center;
+    align-items: center;
+    padding: .9rem 2rem;
+    font-size: .9rem;
+    font-weight: 700;
+    transition: transform .3s, box-shadow .3s, background .3s;
+    display: inline-flex;
+    box-shadow: 0 10px 30px -12px oklch(0% 0 0/.35);
+  }
+  .btn-primary-red:hover {
+    background: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -12px oklch(0% 0 0/.5);
+  }
+  .btn-ghost-light {
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: #fff;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    background: oklab(100% 0 5.96046e-8/.12);
+    border: 1px solid oklab(100% 0 5.96046e-8/.3);
+    border-radius: 9999px;
+    justify-content: center;
+    align-items: center;
+    padding: .9rem 2rem;
+    font-size: .9rem;
+    font-weight: 700;
+    transition: transform .3s, box-shadow .3s, background .3s;
+    display: inline-flex;
+  }
+  .btn-ghost-light:hover {
+    background: oklab(100% 0 5.96046e-8/.22);
+    transform: translateY(-2px);
+  }
+  .btn-secondary-light {
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: #111;
+    background: #fff;
+    border: 1px solid oklch(0% 0 0/.12);
+    border-radius: 9999px;
+    justify-content: center;
+    align-items: center;
+    padding: .9rem 2rem;
+    font-size: .9rem;
+    font-weight: 700;
+    transition: transform .3s, box-shadow .3s, background .3s;
+    display: inline-flex;
+  }
+  .btn-secondary-light:hover {
+    background: #f4f4f4;
+    transform: translateY(-2px);
+  }
+  .text-gradient-red {
+    color: #0000;
+    background: linear-gradient(135deg, oklch(18% 0 0), oklch(45% 0 0));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .glass {
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    background: oklab(100% 0 5.96046e-8/.75);
+    border-bottom: 1px solid oklab(0% none none/.06);
+    box-shadow: 0 4px 30px oklab(0% none none/.04);
+  }
+  .animate-fade-up { animation: .8s cubic-bezier(.22,1,.36,1) both fade-up; }
+  .animate-fade-in { animation: 1.2s ease-out both fade-in; }
+  .animate-slow-zoom { animation: 20s ease-in-out infinite alternate slow-zoom; }
+  .animate-caret-blink { animation: 1.25s ease-out infinite caret-blink; }
+}
+
+@keyframes fade-up {
+  0% { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  0% { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slow-zoom {
+  0% { transform: scale(1.05); }
+  to { transform: scale(1.15); }
+}
+@keyframes shimmer {
+  0%, to { opacity: .4; }
+  50% { opacity: 1; }
+}
+@keyframes caret-blink {
+  0%, 70%, to { opacity: 1; }
+  20%, 50% { opacity: 0; }
 }

@@ -47,7 +47,7 @@ export function VehiclesBrowser() {
       </div>
 
       <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-        {list.map((v) => <VehicleCard key={v.slug} v={v} />)}
+        {list.map((v) => <VehicleCard key={v.slug} vehicle={v} />)}
       </div>
     </div>
   );
