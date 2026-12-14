@@ -48,3 +48,42 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  screenshot:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm init -y && npm i playwright && npx playwright install chromium --with-deps
+      - run: |
+          mkdir -p clone-screenshots
+          node -e "
+          const { chromium } = require('playwright');
+          const base = 'https://zeus-vlad.github.io/teslapromosales-clone';
+          const pages = [
+            ['/', 'home'], ['/vehicles', 'vehicles'], ['/vehicles/model-3', 'model-3'],
+            ['/inventory', 'inventory'], ['/invest', 'invest'], ['/compare', 'compare'],
+            ['/configure/model-3', 'configure-model-3'], ['/about', 'about'],
+            ['/contact', 'contact'], ['/support', 'support'], ['/auth', 'auth'],
+          ];
+          (async () => {
+            const browser = await chromium.launch();
+            for (const [path, name] of pages) {
+              const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+              await page.goto(base + path + '/', { waitUntil: 'networkidle', timeout: 30000 });
+              await page.waitForTimeout(1500);
+              await page.screenshot({ path: 'clone-screenshots/' + name + '.png', fullPage: true });
+              await page.close();
+              console.log('✓ ' + name);
+            }
+            await browser.close();
+          })();
+          "
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clone-screenshots
+          path: clone-screenshots/
